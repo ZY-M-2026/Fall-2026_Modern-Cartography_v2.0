@@ -1,0 +1,28 @@
+{
+  "updated": "2026-12-03",
+  "collected": "2026-12-01",
+  "units": {
+    "records": 156,
+    "cityVerified": 146,
+    "definition": "一条官方目录记录计一次；按已核实通讯城市归省。多地址未拆为多个机构。缺失城市不纳入省级图。",
+    "source": "https://www.ucas.ac.cn/zzjg/pydw/index.htm",
+    "addressSource": "https://admission.ucas.ac.cn/Assistant/ContactInformation/b6230dd9-bc46-4bbf-ad1f-7c4c6ba6ae58"
+  },
+  "operations": {
+    "bus": 1220,
+    "metro": 26,
+    "definition": "官方公开目录及时刻快照，不是实时车辆位置。"
+  },
+  "coordinates": {
+    "transit": "百度搜索与路线原生 BD-09 → 百度底图；不叠加其他平台坐标。",
+    "province": "百度地理编码返回省级代表点 BD-09，使用官方 SDK 覆盖物投影，不使用图片像素位置。",
+    "schematic": "首页概念图为版式插画，不表示真实路径或距离。"
+  },
+  "projection": "百度在线地图使用其 SDK 投影；仅展示比例符号及路线，不以投影图面面积计算省区密度或面积。官方标准地图原图仅作独立核对参考。",
+  "limits": [
+    "缺失记录不是零机构",
+    "资料快照不构成全量普查",
+    "省级代表点不表示机构精确地址",
+    "实时路线随查询时间、方向及运营状态变化"
+  ]
+}

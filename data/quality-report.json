@@ -1,0 +1,144 @@
+{
+  "total": 156,
+  "verified": 146,
+  "missing": 10,
+  "provinceRecords": [
+    {
+      "province": "北京市",
+      "count": 75
+    },
+    {
+      "province": "天津市",
+      "count": 1
+    },
+    {
+      "province": "河北省",
+      "count": 1
+    },
+    {
+      "province": "山西省",
+      "count": 1
+    },
+    {
+      "province": "内蒙古自治区",
+      "count": 0
+    },
+    {
+      "province": "辽宁省",
+      "count": 4
+    },
+    {
+      "province": "吉林省",
+      "count": 3
+    },
+    {
+      "province": "黑龙江省",
+      "count": 0
+    },
+    {
+      "province": "上海市",
+      "count": 15
+    },
+    {
+      "province": "江苏省",
+      "count": 4
+    },
+    {
+      "province": "浙江省",
+      "count": 3
+    },
+    {
+      "province": "安徽省",
+      "count": 0
+    },
+    {
+      "province": "福建省",
+      "count": 2
+    },
+    {
+      "province": "江西省",
+      "count": 1
+    },
+    {
+      "province": "山东省",
+      "count": 4
+    },
+    {
+      "province": "河南省",
+      "count": 0
+    },
+    {
+      "province": "湖北省",
+      "count": 5
+    },
+    {
+      "province": "湖南省",
+      "count": 1
+    },
+    {
+      "province": "广东省",
+      "count": 6
+    },
+    {
+      "province": "广西壮族自治区",
+      "count": 0
+    },
+    {
+      "province": "海南省",
+      "count": 1
+    },
+    {
+      "province": "重庆市",
+      "count": 1
+    },
+    {
+      "province": "四川省",
+      "count": 4
+    },
+    {
+      "province": "贵州省",
+      "count": 1
+    },
+    {
+      "province": "云南省",
+      "count": 4
+    },
+    {
+      "province": "西藏自治区",
+      "count": 0
+    },
+    {
+      "province": "陕西省",
+      "count": 3
+    },
+    {
+      "province": "甘肃省",
+      "count": 2
+    },
+    {
+      "province": "青海省",
+      "count": 2
+    },
+    {
+      "province": "宁夏回族自治区",
+      "count": 0
+    },
+    {
+      "province": "新疆维吾尔自治区",
+      "count": 2
+    },
+    {
+      "province": "香港特别行政区",
+      "count": 0
+    },
+    {
+      "province": "澳门特别行政区",
+      "count": 0
+    },
+    {
+      "province": "台湾省",
+      "count": 0
+    }
+  ],
+  "checkedAt": "2026-12-03"
+}
