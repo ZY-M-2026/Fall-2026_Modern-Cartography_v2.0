@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "checks": [
+    "首页与方法入口",
+    "移除模拟预算与耗时",
+    "真实路线返回",
+    "四校区真实比较与时间说明",
+    "JSON数据与全称",
+    "原始大图未自动加载",
+    "省级筛选",
+    "比例数量图例",
+    "BD09省级定位真实覆盖物",
+    "柱状图图例联动",
+    "手机布局 index.html",
+    "手机布局 map.html",
+    "手机布局 institutions.html",
+    "手机布局 places.html",
+    "手机布局 methods.html",
+    "方法说明与如实自查"
+  ],
+  "liveServiceVerified": true,
+  "exceptions": [],
+  "consoleErrors": []
+}
