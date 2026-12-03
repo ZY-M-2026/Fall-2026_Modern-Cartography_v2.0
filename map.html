@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102e36"><title>出行地图 · 从国科大出发</title><link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script src="config.js?v=20261203-course"></script><script type="module" src="explorer.js?v=20261203-course"></script><link rel="stylesheet" href="youth.css"><link rel="stylesheet" href="lines.css"><link rel="stylesheet" href="green.css"><link rel="stylesheet" href="ucas.css"><link rel="stylesheet" href="refinement.css"><script type="module" src="mobile.js?v=20261203-course"></script><link rel="stylesheet" href="course.css"></head>
+<body class="explorer-body">
+  <a class="skip" href="#planner">跳到出行规划</a>
+  <header class="site-header map-header"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><span>从国科大出发<small>UCAS GREEN MOBILITY</small></span></a><nav aria-label="主导航"><a href="index.html">发现</a><a href="lines.html">公共交通</a><a class="active" href="map.html" aria-current="page">出行地图</a><a href="places.html">打卡指南</a><a href="campus.html">认识国科大</a><a class="network-nav" href="institutions.html">国科大京内外培养单位分布</a><a href="about.html">关于作品</a></nav><button class="connect-button" id="connectButton" type="button" disabled>连接设置</button></header>
+  <main class="explorer-layout">
+    <aside class="planner" id="planner">
+      <div class="planner-intro"><p class="eyebrow dark">MAKE YOUR OWN WAY</p><h1>今天，想去哪里？</h1><p>从校园出发，把路上的选择看清楚。</p></div>
+      <form id="planForm">
+        <label class="field-label" for="campusSelect">出发校区</label>
+        <div class="select-wrap"><span class="origin-marker"></span><select id="campusSelect" name="campus"><option value="yanqi">雁栖湖校区</option><option value="olympic">奥运村校区</option><option value="zhongguan">中关村校区</option><option value="yuquan">玉泉路校区</option></select></div>
+        <label class="field-label destination-label" for="destinationInput">目的地</label>
+        <div class="search-wrap"><span class="destination-marker"></span><input id="destinationInput" type="search" placeholder="输入校区、车站或地点" value="中关村校区" autocomplete="off" maxlength="80" aria-controls="suggestions" aria-expanded="false"><button class="search-submit" type="submit" aria-label="查询路线"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button></div>
+        <div id="suggestions" class="suggestions" hidden></div>
+        <div class="quick-picks" id="quickPicks"><button type="button" data-dest="south">北京南站</button><button type="button" data-dest="park">奥林匹克森林公园</button><button type="button" data-dest="yuquan">玉泉路校区</button></div>
+      <a id="tourGuide" class="tour-guide-link" href="places.html?campus=yanqi">还没想好？查看北京打卡指南</a></form>
+      <div class="view-switch" role="group" aria-label="探索方式"><button type="button" class="selected" id="routeTab" aria-pressed="true">路线比较</button></div>
+      <section id="routeControls"><div class="policy-controls" role="group" aria-label="路线偏好"><button type="button" class="selected" data-policy="time" aria-pressed="true">耗时优先</button><button type="button" data-policy="transfer" aria-pressed="false">少换乘</button><button type="button" data-policy="walk" aria-pressed="false">少步行</button></div></section>
+      
+      <div class="result-heading"><h2 id="resultTitle">前往中关村校区</h2><span class="data-tag" id="dataTag">尚未查询</span></div>
+      <div id="status" class="status" role="status" aria-live="polite">等待百度地图返回实际查询结果。</div>
+      <div id="results" class="results" aria-live="polite"></div>
+      <section class="campus-compare"><button class="button button-dark" id="compareCampuses" type="button">同一目的地，比较四校区</button><div id="campusComparison" aria-live="polite"></div><p class="caption">按需查询四次真实方案，不使用预设耗时。</p></section><div class="rail-note"><span class="rail-icon" aria-hidden="true">▥</span><p>要赶火车？<br><span>到站交通与列车时刻需分别核实，建议自行预留进站时间。</span></p><a href="https://www.12306.cn/" target="_blank" rel="noopener noreferrer">12306</a></div>
+      <div class="planner-footer"><a href="about.html#data">数据与使用说明</a><button type="button" id="shareButton">复制当前选择</button></div>
+    </aside>
+    <section class="map-workspace" aria-label="出行连接地图">
+      <div class="map-toolbar"><div><span class="toolbar-kicker" id="mapModeLabel">连接示意</span><h2 id="mapTitle">以雁栖湖为起点</h2></div><button type="button" class="save-button" id="saveButton" aria-pressed="false">收藏目的地</button></div>
+      <div class="network-map explorer-network" id="explorerMap"><div class="diagram-plane"><canvas aria-hidden="true"></canvas><div class="map-nodes"></div></div></div>
+      <div id="baiduContainer" hidden aria-label="百度地图"></div>
+      <div class="map-caption"><span class="caption-title" id="mapCaptionTitle">连接，从这里开始</span><p id="mapCaption">点击目的地，探索从校区出发的另一种可能。</p></div>
+      <div class="route-layer-control"><div class="layer-switch" role="group" aria-label="底图类型"><button type="button" data-base="city" class="selected" aria-pressed="true">城市地图</button><button type="button" data-base="satellite" aria-pressed="false">卫星图</button></div><p class="layer-note" id="baseLayerNote">百度地图正在连接</p></div><div class="map-controls" aria-label="地图控制"><button type="button" id="zoomIn" aria-label="放大地图">＋</button><button type="button" id="zoomOut" aria-label="缩小地图">−</button><button type="button" id="resetMap" aria-label="重置视图">⌖</button></div>
+      <div class="map-legend"><span><i class="legend-line bus"></i>公交接驳</span><span><i class="legend-line metro"></i>城市轨道</span><span><i class="legend-line rail"></i>铁路衔接</span></div>
+      <div class="schematic-disclaimer" id="schematicDisclaimer">概念连接示意 · 非地理底图 · 不按比例</div>
+      <div class="map-bottom-note" id="mapBottomNote"><span>尚未查询</span><span>百度地图正在连接；查询失败会显示原因</span><button type="button" id="mapConnect">接入地图</button></div>
+    </section>
+  </main>
+  <dialog id="connectDialog" class="config-dialog" aria-labelledby="connectTitle"><form id="connectForm"><div class="dialog-heading"><p class="eyebrow dark">BAIDU MAP CONNECTION</p><button type="button" id="closeDialog" class="close-button" aria-label="关闭">×</button></div><h2 id="connectTitle">连接你的百度地图</h2><p>填写百度地图浏览器端 AK，即可查询实际公交与地铁方案。表单中的 AK 仅在当前页使用；网站公开配置中的浏览器 AK 通过 Referer 白名单限制调用。</p><label class="field-label" for="baiduAk">浏览器端 AK</label><input class="config-input" id="baiduAk" type="password" autocomplete="off" required placeholder="在百度地图开放平台创建"><p class="connection-help">应用类型：浏览器端；开通 JavaScript API。Referer 白名单使用当前站点域名和路径通配符。无需提供 SK。</p><code class="referer-example">https://yanqi-transit-atlas.extraordinaryclay129.chatgpt.site/*</code><p id="connectError" class="form-error" role="alert"></p><button class="button button-dark" type="submit" id="connectSubmit">连接并查询</button><div class="dialog-links"><a href="https://lbsyun.baidu.com/" target="_blank" rel="noopener noreferrer">申请浏览器端 AK</a><a href="https://lbsyun.baidu.com/docs/jsapi?title=jspopular3.0%2Fguide%2Fhelloworld" target="_blank" rel="noopener noreferrer">接入说明</a></div></form></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+<aside class="site-notice" aria-label="来源与版权说明"><p>© 2026 从国科大出发 · 非官方课程学习作品。公开资料及第三方内容的相关权利归其权利人所有，具体来源见各地点与来源说明。推荐序为编辑整理，非实时热度排行。</p><p>如有侵权，请通过本作品原发布渠道联系发布者；核实后将视情况删除、下架、更正或补充署名。不公开个人联系方式，不在线收集反馈材料。</p><div class="notice-links"><a href="credits.html#sources">数据来源</a><a href="credits.html#copyright">版权与侵权处理</a><a href="credits.html#privacy">隐私说明</a><a href="credits.html#usage">使用边界</a></div></aside><footer class="course-footer">作者：ZY-M-2026 · 现代地图学课程作品 · <a href="methods.html">数据、方法与自查</a> · <a href="https://github.com/ZY-M-2026/Fall-2026_Modern-Cartography">GitHub 源码</a></footer></body></html>
